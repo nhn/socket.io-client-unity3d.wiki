@@ -39,7 +39,7 @@ using socket.io;
 public class Events : MonoBehaviour {
 
         void Start() {
-            var socket = Socket.Connect(Config.serverUrl);
+            var socket = Socket.Connect("http://localhost:80");
             socket.On("news", (string r) => {
                 Debug.Log(r);
                 socket.Emit("my other event", "{ \"my\": \"data\" }");
