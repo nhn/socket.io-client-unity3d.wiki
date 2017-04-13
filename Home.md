@@ -1,7 +1,7 @@
-## Socket.IO-Client for Unity3D wiki
-Welcome to the Socket.IO-Client for Unity3D wiki!!
+## Socket.IO-Client-Unity3D wiki
+Welcome to the Socket.IO-Client-Unity3D wiki!!
 
-## Socket.IO-Client for Unity3D ?
+## Socket.IO-Client-Unity3D ?
 The Unity3D platform implmentation for Socket.IO-Client (v1.0 and later)
 
 ## Prerequisites
