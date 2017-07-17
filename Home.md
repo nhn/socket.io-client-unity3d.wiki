@@ -3,6 +3,8 @@ Welcome to the Socket.IO-Client-Unity3D wiki!!
 
 ## Socket.IO-Client-Unity3D ?
 The Unity3D platform implmentation for Socket.IO-Client (v1.0 and later)
+* **Caution!! Socket.IO v2 is not supported.**
+
 
 ## Prerequisites
 Unity3D v5.5 and later
@@ -16,7 +18,7 @@ Unity3D v5.5 and later
 * WebGL
 
 ## Installation
-Download Socket.IO.unitypackage from [https://github.com/nhnent/socket.io-client-unity3d/releases/download/v1.0.0/Socket.IO-Client.unitypackage](https://github.com/nhnent/socket.io-client-unity3d/releases/download/v1.0.0/Socket.IO-Client.unitypackage)
+Download Socket.IO.unitypackage from [https://github.com/nhnent/socket.io-client-unity3d/releases/download/v1.1.1/Socket.IO-Client.unitypackage](https://github.com/nhnent/socket.io-client-unity3d/releases/download/v1.1.1/Socket.IO-Client.unitypackage)
 
 
 
