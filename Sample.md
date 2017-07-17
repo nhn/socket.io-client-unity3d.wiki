@@ -1,6 +1,6 @@
 ## Samples
 
-### 1. Send and receive messages via HTTP server
+### 0. Connection and reconnection
 
 #### HTTP Server
 ``` javascript
@@ -24,6 +24,49 @@ function handler (req, res) {
 }
 
 io.on('connection', function (socket) {
+  console.log('Hello, Socket.io~');
+});
+```
+
+#### Unity3D Client
+``` csharp
+using UnityEngine;
+using socket.io;
+
+namespace Sample {
+
+    /// <summary>
+    /// The basic sample to show how to connect to a server
+    /// </summary>
+    public class Connect : MonoBehaviour {
+
+        void Start() {
+            var serverUrl = "http://localhost:80";
+            var socket = Socket.Connect(serverUrl);
+
+            socket.On(SystemEvents.connect, () => {
+                Debug.Log("Hello, Socket.io~");
+            });
+
+            socket.On(SystemEvents.reconnect, (int reconnectAttempt) => {
+                Debug.Log("Hello, Again! " + reconnectAttempt);
+            });
+
+            socket.On(SystemEvents.disconnect, () => {
+                Debug.Log("Bye~");
+            });
+        }
+
+    }
+
+}
+```
+
+### 1. Send and receive messages
+
+#### HTTP Server
+``` javascript
+io.on('connection', function (socket) {
   socket.emit('news', { hello: 'world' });
   socket.on('my other event', function (data) {
     console.log(data);
@@ -36,17 +79,32 @@ io.on('connection', function (socket) {
 using UnityEngine;
 using socket.io;
 
-public class Events : MonoBehaviour {
+namespace Sample {
+    
+    /// <summary>
+    /// The basic sample to show how to send and receive messages.
+    /// </summary>
+    public class Events : MonoBehaviour {
 
         void Start() {
-            var socket = Socket.Connect("http://localhost:80");
-            socket.On("news", (string r) => {
-                Debug.Log(r);
-                socket.Emit("my other event", "{ \"my\": \"data\" }");
+            var serverUrl = "http://localhost:80";
+            var socket = Socket.Connect(serverUrl);
+
+            // receive "news" event
+            socket.On("news", (string data) => {
+                Debug.Log(data);
+
+                // Emit raw string data
+                socket.Emit("my other event", "{ my: data }");
+
+                // Emit json-formatted string data
+                socket.EmitJson("my other event", @"{ ""my"": ""data"" }");
             });
         }
 
     }
+
+}
 ```
 
 ### 2. Acks message
@@ -67,15 +125,27 @@ io.on('connection', function (socket) {
 using UnityEngine;
 using socket.io;
 
-public class Acks : MonoBehaviour {
-    void Start() {
-        var socket = Socket.Connect("http://localhost:80");
-        socket.On("connect", () => {
-            socket.Emit("ferret", "\"toby\"", (string r) => {
-                Debug.Log(r);
+namespace Sample {
+    
+    /// <summary>
+    /// The sample show how to acks the message you sent.
+    /// </summary>
+    public class Acks : MonoBehaviour {
+
+        void Start() {
+            var serverUrl = "http://localhost:80";
+            var socket = Socket.Connect(serverUrl);
+
+            socket.On(SystemEvents.connect, () => {
+                // send "ferret" event
+                socket.Emit(
+                    "ferret", "toby", ack => { Debug.Log(ack); } // set callback handler for Ack
+                    );
             });
-        });
+        }
+
     }
+
 }
 ```
 
@@ -110,24 +180,39 @@ var news = io
 using UnityEngine;
 using socket.io;
 
-public class Namespace : MonoBehaviour {
-    void Start() {
-        var chat = Socket.Connect("http://localhost:80/chat");
-        var news = Socket.Connect("http://localhost:80/news");
+namespace Sample {
 
-        chat.On("connect", () => {
-            chat.Emit("hi");
-        });
-        chat.On("a message", (string r) => {
-            Debug.Log(r);
-        });
+    /// <summary>
+    /// The sample show how to restrict yourself a namespace
+    /// </summary>
+    public class Namespace : MonoBehaviour {
 
-        news.On("connect", () => {
-            chat.Emit("woot");
-        });
-        news.On("item", (string r) => {
-            Debug.Log(r);
-        });
+        void Start() {
+            var serverUrl = "http://localhost:80";
+
+            // news namespace
+            var news = Socket.Connect(serverUrl + "/news");
+            news.On(SystemEvents.connect, () => {
+                news.Emit("woot");
+            });
+            news.On("a message", (string data) => {
+                Debug.Log("news => " + data);
+            });
+            news.On("item", (string data) => {
+                Debug.Log(data);
+            });
+
+            // chat namespace
+            var chat = Socket.Connect(serverUrl + "/chat");
+            chat.On(SystemEvents.connect, () => {
+                chat.Emit("hi~");
+            });
+            chat.On("a message", (string data) => {
+                Debug.Log("chat => " + data);
+            });
+        }
+
     }
+
 }
 ```
