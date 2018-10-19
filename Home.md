@@ -18,8 +18,7 @@ Unity3D v5.5 and later
 * WebGL
 
 ## Installation
-Download Socket.IO.unitypackage from [https://github.com/nhnent/socket.io-client-unity3d/releases/download/v1.1.1/Socket.IO-Client.unitypackage](https://github.com/nhnent/socket.io-client-unity3d/releases/download/v1.1.1/Socket.IO-Client.unitypackage)
-
+Download Socket.IO.unitypackage from [https://github.com/nhnent/socket.io-client-unity3d/releases/download/v.1.1.2/socket.io-client-unity3d.unitypackage](https://github.com/nhnent/socket.io-client-unity3d/releases/download/v.1.1.2/socket.io-client-unity3d.unitypackage)
 
 
 
